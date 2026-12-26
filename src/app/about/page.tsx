@@ -1,46 +1,57 @@
 "use client";
 
 import Link from "next/link";
-import { Languages, ArrowLeft } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { ArrowLeft, User, Sun, Code2, Target } from "lucide-react";
 
 export default function AboutPage() {
-  const { lang, toggleLang } = useLanguage();
-
   return (
-    <main style={{ maxWidth: "760px", margin: "0 auto", padding: "40px 20px", lineHeight: 1.8, color: "#cbd5e1" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#38bdf8", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
-          <ArrowLeft size={15} /> {lang === "en" ? "Back to 3D Solar Studio" : "3D सोलर स्टूडियो पर वापस जाएं"}
+    <div style={{ minHeight: "100vh", backgroundColor: "#060913", color: "#f8fafc", padding: "24px 16px 64px" }}>
+      <div style={{ maxWidth: "780px", margin: "0 auto" }}>
+        <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#38bdf8", textDecoration: "none", fontSize: "14px", fontWeight: 600, marginBottom: "20px" }}>
+          <ArrowLeft size={16} /> Back to 3D Solar Studio
         </Link>
-        <button
-          onClick={toggleLang}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "5px",
-            borderRadius: "9999px",
-            border: "1px solid rgba(56,189,248,0.5)",
-            backgroundColor: "rgba(56,189,248,0.15)",
-            color: "#7dd3fc",
-            padding: "6px 12px",
-            fontSize: "12px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          <Languages size={14} /> {lang === "en" ? "हिंदी" : "English"}
-        </button>
-      </div>
 
-      <h1 style={{ fontSize: "28px", color: "#fff", marginBottom: "12px" }}>
-        {lang === "en" ? "About 3D Solar Rooftop Studio" : "3D सोलर रूफटॉप स्टूडियो के बारे में"}
-      </h1>
-      <p>
-        {lang === "en"
-          ? "3D Solar Rooftop Studio is an interactive educational engineering tool designed for Indian homeowners and students. It helps visualize solar panel placement, sun angles, shading loss, extra panel pricing by wattage, and accurate PM Surya Ghar subsidy estimates across all Indian state and UT capitals."
-          : "3D सोलर रूफटॉप स्टूडियो भारतीय घर मालिकों और छात्रों के लिए बनाया गया एक इंटरैक्टिव इंजीनियरिंग टूल है। यह भारत की सभी राज्य और केंद्र शासित प्रदेश राजधानियों के लिए सोलर पैनल लेआउट, धूप के कोण, छाया नुकसान, अतिरिक्त पैनल की कीमत और सटीक पीएम सूर्य घर सब्सिडी लागत समझने में मदद करता है।"}
-      </p>
-    </main>
+        <h1 style={{ fontSize: "clamp(26px, 5vw, 34px)", fontWeight: 800, margin: "0 0 12px" }}>About Solar Studio 3D</h1>
+        <p style={{ color: "#94a3b8", fontSize: "15px", lineHeight: 1.7, margin: "0 0 28px" }}>
+          Solar Studio 3D is an independent, free-to-use interactive rooftop solar simulator built to help Indian homeowners visualize panel layouts, compare costs, and understand PM Surya Ghar subsidies before speaking with vendors.
+        </p>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          <section style={cardStyle}>
+            <h2 style={h2Style}><User size={18} color="#fbbf24" /> Who Developed This Tool</h2>
+            <p style={pStyle}>
+              Solar Studio 3D was designed and developed by <strong>Md Faizal Khalid</strong>, an independent frontend developer and data analyst based in India. The project combines modern web technologies (Next.js, React, Three.js) with practical Indian solar market data to make clean-energy planning visual, transparent, and accessible on both desktop and Android devices.
+            </p>
+          </section>
+
+          <section style={cardStyle}>
+            <h2 style={h2Style}><Target size={18} color="#34d399" /> Our Mission</h2>
+            <p style={pStyle}>
+              Many homeowners receive confusing vendor quotes without knowing how roof dimensions, tilt angle, shading, or net metering affect real savings. Our goal is to provide an unbiased, educational calculator with zero forced sign-ups and zero hidden vendor lead fees.
+            </p>
+          </section>
+
+          <section style={cardStyle}>
+            <h2 style={h2Style}><Code2 size={18} color="#38bdf8" /> Independence Notice</h2>
+            <p style={pStyle}>
+              Solar Studio 3D is an independent educational project. It is <strong>not</strong> affiliated with, endorsed by, or operated by the Government of India, MNRE, any state DISCOM, or the official PM Surya Ghar portal.
+            </p>
+          </section>
+        </div>
+
+        <div style={{ marginTop: "28px", display: "flex", flexWrap: "wrap", gap: "12px" }}>
+          <Link href="/methodology" style={{ padding: "10px 16px", borderRadius: "10px", backgroundColor: "rgba(56,189,248,0.14)", border: "1px solid rgba(56,189,248,0.4)", color: "#7dd3fc", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
+            How Our Calculations Work →
+          </Link>
+          <Link href="/guide" style={{ padding: "10px 16px", borderRadius: "10px", backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", color: "#fff", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
+            Read Solar Guide
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
+
+const cardStyle: React.CSSProperties = { backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "22px" };
+const h2Style: React.CSSProperties = { display: "flex", alignItems: "center", gap: "8px", fontSize: "18px", fontWeight: 700, margin: "0 0 10px" };
+const pStyle: React.CSSProperties = { color: "#cbd5e1", fontSize: "14px", lineHeight: 1.7, margin: 0 };

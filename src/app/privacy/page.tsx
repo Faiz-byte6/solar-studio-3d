@@ -1,46 +1,21 @@
-"use client";
-
 import Link from "next/link";
-import { Languages, ArrowLeft } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { ArrowLeft } from "lucide-react";
 
 export default function PrivacyPage() {
-  const { lang, toggleLang } = useLanguage();
-
   return (
-    <main style={{ maxWidth: "760px", margin: "0 auto", padding: "40px 20px", lineHeight: 1.8, color: "#cbd5e1" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#38bdf8", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
-          <ArrowLeft size={15} /> {lang === "en" ? "Back to 3D Solar Studio" : "3D सोलर स्टूडियो पर वापस जाएं"}
+    <div style={{ minHeight: "100vh", backgroundColor: "#060913", color: "#f8fafc", padding: "24px 16px 64px" }}>
+      <div style={{ maxWidth: "780px", margin: "0 auto" }}>
+        <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#38bdf8", textDecoration: "none", fontSize: "14px", fontWeight: 600, marginBottom: "20px" }}>
+          <ArrowLeft size={16} /> Back to 3D Solar Studio
         </Link>
-        <button
-          onClick={toggleLang}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "5px",
-            borderRadius: "9999px",
-            border: "1px solid rgba(56,189,248,0.5)",
-            backgroundColor: "rgba(56,189,248,0.15)",
-            color: "#7dd3fc",
-            padding: "6px 12px",
-            fontSize: "12px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          <Languages size={14} /> {lang === "en" ? "हिंदी" : "English"}
-        </button>
+        <h1 style={{ fontSize: "30px", fontWeight: 800, margin: "0 0 12px" }}>Privacy Policy</h1>
+        <p style={{ color: "#94a3b8", fontSize: "13px", marginBottom: "24px" }}>Last updated: December 2026</p>
+        <div style={{ color: "#cbd5e1", fontSize: "14px", lineHeight: 1.75, display: "flex", flexDirection: "column", gap: "14px" }}>
+          <p><strong>1. Local Processing:</strong> All solar calculations, roof dimensions, electricity bill values, and 3D rendering happen directly in your browser. We do not store your personal electricity bills on any backend server.</p>
+          <p><strong>2. Cookies & Advertising:</strong> We may use standard browser storage for language preferences (English/Hindi) and third-party advertising partners (such as Google AdSense) that use cookies to serve relevant ads in accordance with their privacy policies.</p>
+          <p><strong>3. External Links:</strong> Our guides link to official government portals (such as pmsuryaghar.gov.in and mnre.gov.in). We are not responsible for the content or privacy practices of external websites.</p>
+        </div>
       </div>
-
-      <h1 style={{ fontSize: "28px", color: "#fff", marginBottom: "12px" }}>
-        {lang === "en" ? "Privacy Policy" : "गोपनीयता नीति (Privacy Policy)"}
-      </h1>
-      <p>
-        {lang === "en"
-          ? "This site uses third-party advertising services (including Google AdSense) that may use cookies to serve relevant ads. All 3D solar calculations run directly in your browser—we do not store or share your personal electricity bill data. Your language preference (English/Hindi) is saved locally in your browser via localStorage."
-          : "यह वेबसाइट Google AdSense जैसी विज्ञापन सेवाओं का उपयोग करती है जो कुकीज़ का उपयोग कर सकती हैं। सभी 3D सोलर गणनाएँ आपके ब्राउज़र में ही होती हैं—हम आपका कोई भी व्यक्तिगत बिजली बिल डेटा सेव या शेयर नहीं करते। आपकी भाषा की पसंद (हिंदी/English) केवल आपके ब्राउज़र में localStorage के ज़रिये सेव रहती है।"}
-      </p>
-    </main>
+    </div>
   );
 }

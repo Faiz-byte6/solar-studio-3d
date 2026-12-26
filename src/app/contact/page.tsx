@@ -1,64 +1,25 @@
-"use client";
-
 import Link from "next/link";
-import { Languages, ArrowLeft } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { ArrowLeft, Mail } from "lucide-react";
 
 export default function ContactPage() {
-  const { lang, toggleLang } = useLanguage();
-
   return (
-    <main style={{ maxWidth: "760px", margin: "0 auto", padding: "40px 20px", lineHeight: 1.8, color: "#cbd5e1" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-        <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#38bdf8", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
-          <ArrowLeft size={15} /> {lang === "en" ? "Back to 3D Solar Studio" : "3D सोलर स्टूडियो पर वापस जाएं"}
+    <div style={{ minHeight: "100vh", backgroundColor: "#060913", color: "#f8fafc", padding: "24px 16px 64px" }}>
+      <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+        <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#38bdf8", textDecoration: "none", fontSize: "14px", fontWeight: 600, marginBottom: "20px" }}>
+          <ArrowLeft size={16} /> Back to 3D Solar Studio
         </Link>
-        <button
-          onClick={toggleLang}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "5px",
-            borderRadius: "9999px",
-            border: "1px solid rgba(56,189,248,0.5)",
-            backgroundColor: "rgba(56,189,248,0.15)",
-            color: "#7dd3fc",
-            padding: "6px 12px",
-            fontSize: "12px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          <Languages size={14} /> {lang === "en" ? "हिंदी" : "English"}
-        </button>
-      </div>
-
-      <h1 style={{ fontSize: "28px", color: "#fff", marginBottom: "12px" }}>
-        {lang === "en" ? "Contact Us" : "हमसे संपर्क करें"}
-      </h1>
-      <p>
-        {lang === "en"
-          ? "Have feedback, city pricing updates, or collaboration ideas? Reach out anytime:"
-          : "सुझाव, शहर के सोलर रेट अपडेट या किसी सहयोग के लिए हमसे कभी भी संपर्क करें:"}
-      </p>
-      <div
-        style={{
-          marginTop: "16px",
-          padding: "18px",
-          borderRadius: "14px",
-          border: "1px solid rgba(255,255,255,0.12)",
-          backgroundColor: "rgba(255,255,255,0.03)",
-        }}
-      >
-        <h2 style={{ fontSize: "16px", color: "#fbbf24", margin: "0 0 6px" }}>
-          {lang === "en" ? "Email" : "ईमेल"}
-        </h2>
-        <p style={{ margin: 0, fontSize: "14px" }}>
-          <a href="mailto:khalidkaif317@gmail.com" style={{ color: "#38bdf8" }}>
-            khalidkaif317@gmail.com
-          </a>
+        <h1 style={{ fontSize: "30px", fontWeight: 800, margin: "0 0 12px" }}>Contact Us</h1>
+        <p style={{ color: "#cbd5e1", fontSize: "15px", lineHeight: 1.7, marginBottom: "20px" }}>
+          Have feedback, found a city tariff update, or want to report a bug on Android or desktop? Reach out to the Solar Studio 3D team.
         </p>
+        <div style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "14px", padding: "20px", display: "flex", alignItems: "center", gap: "12px" }}>
+          <Mail size={22} color="#38bdf8" />
+          <div>
+            <div style={{ fontSize: "12px", color: "#94a3b8" }}>Email</div>
+            <div style={{ fontSize: "15px", fontWeight: 600, color: "#fff" }}>contact@solarstudio3d.in</div>
+          </div>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

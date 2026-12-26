@@ -30,6 +30,8 @@ import {
   X,
   Maximize2,
   AlertTriangle,
+  Calculator,
+  Eye,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -110,10 +112,13 @@ const TEXT = {
     secSubsidy: "Subsidy",
     navGuide: "Guide",
     navAbout: "About",
+    navMethod: "Methodology",
     navPrivacy: "Privacy",
     navContact: "Contact",
     pdfBtn: "PDF",
     whatsappBtn: "WhatsApp",
+    liteModeBtn: "Accessible 2D View",
+    full3dBtn: "Switch to 3D View",
     selectCity: "City:",
     searchPlaceholder: "Search city or state...",
     noCityFound: "No matching Indian capital found.",
@@ -181,10 +186,13 @@ const TEXT = {
     secSubsidy: "सब्सिडी",
     navGuide: "गाइड",
     navAbout: "परिचय",
+    navMethod: "गणना विधि",
     navPrivacy: "प्राइवेसी",
     navContact: "संपर्क",
     pdfBtn: "PDF",
     whatsappBtn: "WhatsApp",
+    liteModeBtn: "आसान 2D व्यू",
+    full3dBtn: "3D व्यू देखें",
     selectCity: "शहर:",
     searchPlaceholder: "शहर या राज्य खोजें...",
     noCityFound: "कोई शहर नहीं मिला।",
@@ -314,6 +322,7 @@ export default function SolarStudioPage() {
   const t = TEXT[lang];
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [useLiteMode, setUseLiteMode] = useState(false);
   const [selectedCity, setSelectedCity] = useState<IndianCapital>(INDIAN_CAPITALS[0]);
   const [citySearch, setCitySearch] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
@@ -322,7 +331,6 @@ export default function SolarStudioPage() {
   const [roofType, setRoofType] = useState<"flat" | "sloped">("flat");
   const [paymentMode, setPaymentMode] = useState<"cash" | "loan">("cash");
 
-  // Adjustable Roof Dimensions (feet)
   const [roofWidthFt, setRoofWidthFt] = useState(32);
   const [roofLengthFt, setRoofLengthFt] = useState(24);
 
@@ -436,7 +444,7 @@ export default function SolarStudioPage() {
   };
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    if (useLiteMode || !mountRef.current) return;
     const container = mountRef.current;
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || 440;
@@ -679,7 +687,6 @@ export default function SolarStudioPage() {
     buildingScaleGroup.add(roofGroup);
     houseRoot.add(buildingScaleGroup);
 
-    // Solar panels sit in a dedicated group so their physical size stays constant while the roof scales
     const panelsContainer = new THREE.Group();
     const panelTex = createSolarPanelTexture();
     const panelGeo = new THREE.BoxGeometry(0.98, 0.06, 1.28);
@@ -713,7 +720,6 @@ export default function SolarStudioPage() {
         roofLengthFt: rL,
       } = stateRef.current;
 
-      // Dynamically resize house & patio footprint based on Roof Width × Length
       const sx = rW / 32;
       const sz = rL / 24;
       buildingScaleGroup.scale.set(sx, 1, sz);
@@ -724,7 +730,6 @@ export default function SolarStudioPage() {
       roofGroup.position.y = roofY;
       panelsContainer.position.y = roofY;
 
-      // Dynamically lay out solar panels neatly across the adjusted roof width & length
       const usableW = 8.0 * sx;
       const usableL = 5.6 * sz;
       const cols = Math.max(2, Math.min(10, Math.floor(usableW / 1.08)));
@@ -801,7 +806,7 @@ export default function SolarStudioPage() {
       stuccoTex.dispose();
       if (container.contains(renderer.domElement)) container.removeChild(renderer.domElement);
     };
-  }, []);
+  }, [useLiteMode]);
 
   const displayCityName = lang === "hi" ? `${selectedCity.nameHi} (${selectedCity.stateHi})` : `${selectedCity.name} (${selectedCity.state})`;
 
@@ -816,7 +821,7 @@ export default function SolarStudioPage() {
       {/* Professional Sticky Header */}
       <header className="no-print" style={{ position: "sticky", top: 0, zIndex: 50, backgroundColor: "rgba(6,9,19,0.94)", backdropFilter: "blur(14px)", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "10px 14px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
-          <Link href="/" prefetch={true} style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none", color: "#fff", flexShrink: 0 }}>
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none", color: "#fff", flexShrink: 0 }}>
             <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "linear-gradient(135deg, #f59e0b, #fbbf24)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Sun size={18} color="#060913" strokeWidth={2.5} />
             </div>
@@ -854,24 +859,26 @@ export default function SolarStudioPage() {
           </div>
         </div>
 
+        {/* Mobile/Desktop Navigation Drawer (Fixed: no synchronous unmount on tap) */}
         {mobileMenuOpen && (
           <div style={{ backgroundColor: "#0b1120", borderTop: "1px solid rgba(255,255,255,0.1)", padding: "12px 16px" }}>
-            <div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "8px" }}>
-              <Link href="/guide" prefetch={true} onClick={() => setMobileMenuOpen(false)} style={drawerLinkStyle}><BookOpen size={14} /> {t.navGuide}</Link>
-              <Link href="/about" prefetch={true} onClick={() => setMobileMenuOpen(false)} style={drawerLinkStyle}><Info size={14} /> {t.navAbout}</Link>
-              <Link href="/privacy" prefetch={true} onClick={() => setMobileMenuOpen(false)} style={drawerLinkStyle}><Shield size={14} /> {t.navPrivacy}</Link>
-              <Link href="/contact" prefetch={true} onClick={() => setMobileMenuOpen(false)} style={drawerLinkStyle}><Mail size={14} /> {t.navContact}</Link>
+            <div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: "8px" }}>
+              <Link href="/guide" style={drawerLinkStyle}><BookOpen size={14} /> {t.navGuide}</Link>
+              <Link href="/about" style={drawerLinkStyle}><Info size={14} /> {t.navAbout}</Link>
+              <Link href="/methodology" style={drawerLinkStyle}><Calculator size={14} /> {t.navMethod}</Link>
+              <Link href="/privacy" style={drawerLinkStyle}><Shield size={14} /> {t.navPrivacy}</Link>
+              <Link href="/contact" style={drawerLinkStyle}><Mail size={14} /> {t.navContact}</Link>
             </div>
           </div>
         )}
       </header>
 
-      {/* City Selector Strip */}
+      {/* City Selector Strip + Accessible 2D/3D Toggle */}
       <div className="no-print" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "10px", padding: "10px 14px", backgroundColor: "#0b1120", borderBottom: "1px solid rgba(255,255,255,0.08)", position: "relative", zIndex: 40 }}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "12px", fontWeight: 600, color: "#cbd5e1" }}>
           <MapPin size={14} color="#38bdf8" /> {t.selectCity} <strong style={{ color: "#fff" }}>{displayCityName}</strong>
         </span>
-        <div style={{ position: "relative", width: "100%", maxWidth: "300px" }}>
+        <div style={{ position: "relative", width: "100%", maxWidth: "280px" }}>
           <Search size={14} color="#94a3b8" style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)" }} />
           <input
             type="text"
@@ -897,51 +904,72 @@ export default function SolarStudioPage() {
             </div>
           )}
         </div>
+        <button onClick={() => setUseLiteMode((v) => !v)} style={{ display: "inline-flex", alignItems: "center", gap: "5px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "rgba(255,255,255,0.07)", color: "#e2e8f0", padding: "7px 11px", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
+          <Eye size={13} /> {useLiteMode ? t.full3dBtn : t.liteModeBtn}
+        </button>
       </div>
 
-      {/* 3D Viewport Section */}
-      <section id="sec-3d" className="no-print" style={{ position: "relative", width: "100%", height: "clamp(360px, 56vh, 520px)", borderBottom: "1px solid rgba(255,255,255,0.1)", scrollMarginTop: "110px" }}>
-        <div ref={mountRef} style={{ width: "100%", height: "100%", cursor: "grab", touchAction: "none" }} />
+      {/* 3D Viewport Section OR Accessible 2D Lite View */}
+      <section id="sec-3d" className="no-print" style={{ position: "relative", width: "100%", minHeight: useLiteMode ? "auto" : "clamp(360px, 56vh, 520px)", height: useLiteMode ? "auto" : "clamp(360px, 56vh, 520px)", borderBottom: "1px solid rgba(255,255,255,0.1)", scrollMarginTop: "110px", backgroundColor: "#090f1d" }}>
+        {useLiteMode ? (
+          <div role="region" aria-label="Accessible solar roof summary" style={{ maxWidth: "820px", margin: "0 auto", padding: "22px 16px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "12px", marginBottom: "14px" }}>
+              <div style={liteCardStyle}><div style={liteLabelStyle}>{t.liveOutput}</div><div style={{ fontSize: "20px", fontWeight: 800, color: "#fde047" }}>{liveOutputKw} kW</div></div>
+              <div style={liteCardStyle}><div style={liteLabelStyle}>{t.arraySize}</div><div style={{ fontSize: "20px", fontWeight: 800, color: "#38bdf8" }}>{totalPanelCount} × {activePanel.wattage}W</div></div>
+              <div style={liteCardStyle}><div style={liteLabelStyle}>{t.roofArea}</div><div style={{ fontSize: "18px", fontWeight: 800, color: "#fff" }}>{roofWidthFt}×{roofLengthFt} ft</div></div>
+              <div style={liteCardStyle}><div style={liteLabelStyle}>{t.roofUsed}</div><div style={{ fontSize: "18px", fontWeight: 800, color: isRoofTooSmall ? "#f87171" : "#34d399" }}>{roofUsagePct}%</div></div>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", justifyContent: "space-between", fontSize: "13px", color: "#cbd5e1" }}>
+              <span>{t.floorsLabel} <strong>{floors}{t.floorSuffix}</strong> · {roofType === "flat" ? t.roofFlat : t.roofSloped}</span>
+              <div style={{ display: "flex", gap: "6px" }}>
+                {([1, 2, 3] as const).map((f) => (
+                  <button key={f} onClick={() => setFloors(f)} style={{ padding: "5px 10px", borderRadius: "6px", border: "none", backgroundColor: floors === f ? "#fbbf24" : "rgba(255,255,255,0.1)", color: floors === f ? "#000" : "#fff", fontWeight: 700, cursor: "pointer" }}>{f}{t.floorSuffix}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div ref={mountRef} style={{ width: "100%", height: "100%", cursor: "grab", touchAction: "none" }} />
 
-        {/* Live Telemetry Overlay */}
-        <div style={{ position: "absolute", top: "10px", left: "10px", display: "grid", gridTemplateColumns: "repeat(2, auto)", gap: "6px 12px", backgroundColor: "rgba(9,13,26,0.82)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: "10px", padding: "8px 10px", backdropFilter: "blur(10px)", pointerEvents: "none" }}>
-          <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.liveOutput}</div><div style={{ fontSize: "13px", fontWeight: 700, fontFamily: "monospace", color: "#fde047" }}>{liveOutputKw} kW</div></div>
-          <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.arraySize}</div><div style={{ fontSize: "13px", fontWeight: 700, fontFamily: "monospace", color: "#38bdf8" }}>{totalPanelCount}</div></div>
-          <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.roofArea}</div><div style={{ fontSize: "11px", fontWeight: 600, fontFamily: "monospace", color: "#e2e8f0" }}>{availableRoofSqFt} ft²</div></div>
-          <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.roofUsed}</div><div style={{ fontSize: "11px", fontWeight: 700, fontFamily: "monospace", color: isRoofTooSmall ? "#f87171" : "#34d399" }}>{roofUsagePct}%</div></div>
-        </div>
+            <div style={{ position: "absolute", top: "10px", left: "10px", display: "grid", gridTemplateColumns: "repeat(2, auto)", gap: "6px 12px", backgroundColor: "rgba(9,13,26,0.82)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: "10px", padding: "8px 10px", backdropFilter: "blur(10px)", pointerEvents: "none" }}>
+              <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.liveOutput}</div><div style={{ fontSize: "13px", fontWeight: 700, fontFamily: "monospace", color: "#fde047" }}>{liveOutputKw} kW</div></div>
+              <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.arraySize}</div><div style={{ fontSize: "13px", fontWeight: 700, fontFamily: "monospace", color: "#38bdf8" }}>{totalPanelCount}</div></div>
+              <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.roofArea}</div><div style={{ fontSize: "11px", fontWeight: 600, fontFamily: "monospace", color: "#e2e8f0" }}>{availableRoofSqFt} ft²</div></div>
+              <div><div style={{ fontSize: "9px", color: "#94a3b8", textTransform: "uppercase" }}>{t.roofUsed}</div><div style={{ fontSize: "11px", fontWeight: 700, fontFamily: "monospace", color: isRoofTooSmall ? "#f87171" : "#34d399" }}>{roofUsagePct}%</div></div>
+            </div>
 
-        {/* Camera + Roof + Floors Stack */}
-        <div style={{ position: "absolute", top: "10px", right: "10px", display: "flex", flexDirection: "column", gap: "5px", alignItems: "flex-end" }}>
-          <div style={{ display: "flex", gap: "3px", backgroundColor: "rgba(9,13,26,0.82)", padding: "3px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.14)" }}>
-            <button onClick={() => camControlRef.current?.setView("top")} style={hudBtnStyle}><Camera size={11} /> {t.camTop}</button>
-            <button onClick={() => camControlRef.current?.setView("south")} style={hudBtnStyle}>{t.camSouth}</button>
-            <button onClick={() => camControlRef.current?.setView("reset")} style={hudBtnStyle}>{t.camReset}</button>
-          </div>
-          <div style={{ display: "flex", gap: "3px", backgroundColor: "rgba(9,13,26,0.82)", padding: "3px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.14)" }}>
-            <button onClick={() => setRoofType("flat")} style={{ ...hudBtnStyle, backgroundColor: roofType === "flat" ? "rgba(56,189,248,0.28)" : "transparent" }}><Home size={11} /> {t.roofFlat}</button>
-            <button onClick={() => setRoofType("sloped")} style={{ ...hudBtnStyle, backgroundColor: roofType === "sloped" ? "rgba(56,189,248,0.28)" : "transparent" }}>{t.roofSloped}</button>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "3px", backgroundColor: "rgba(9,13,26,0.82)", padding: "3px 6px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.14)" }}>
-            <Layers size={11} color="#fbbf24" />
-            {([1, 2, 3] as const).map((f) => (
-              <button key={f} onClick={() => setFloors(f)} style={{ ...hudBtnStyle, backgroundColor: floors === f ? "#fbbf24" : "rgba(255,255,255,0.08)", color: floors === f ? "#000" : "#f8fafc", fontWeight: 700, padding: "4px 7px" }}>
-                {f}{t.floorSuffix}
-              </button>
-            ))}
-          </div>
-        </div>
+            <div style={{ position: "absolute", top: "10px", right: "10px", display: "flex", flexDirection: "column", gap: "5px", alignItems: "flex-end" }}>
+              <div style={{ display: "flex", gap: "3px", backgroundColor: "rgba(9,13,26,0.82)", padding: "3px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.14)" }}>
+                <button onClick={() => camControlRef.current?.setView("top")} style={hudBtnStyle}><Camera size={11} /> {t.camTop}</button>
+                <button onClick={() => camControlRef.current?.setView("south")} style={hudBtnStyle}>{t.camSouth}</button>
+                <button onClick={() => camControlRef.current?.setView("reset")} style={hudBtnStyle}>{t.camReset}</button>
+              </div>
+              <div style={{ display: "flex", gap: "3px", backgroundColor: "rgba(9,13,26,0.82)", padding: "3px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.14)" }}>
+                <button onClick={() => setRoofType("flat")} style={{ ...hudBtnStyle, backgroundColor: roofType === "flat" ? "rgba(56,189,248,0.28)" : "transparent" }}><Home size={11} /> {t.roofFlat}</button>
+                <button onClick={() => setRoofType("sloped")} style={{ ...hudBtnStyle, backgroundColor: roofType === "sloped" ? "rgba(56,189,248,0.28)" : "transparent" }}>{t.roofSloped}</button>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "3px", backgroundColor: "rgba(9,13,26,0.82)", padding: "3px 6px", borderRadius: "9px", border: "1px solid rgba(255,255,255,0.14)" }}>
+                <Layers size={11} color="#fbbf24" />
+                {([1, 2, 3] as const).map((f) => (
+                  <button key={f} onClick={() => setFloors(f)} style={{ ...hudBtnStyle, backgroundColor: floors === f ? "#fbbf24" : "rgba(255,255,255,0.08)", color: floors === f ? "#000" : "#f8fafc", fontWeight: 700, padding: "4px 7px" }}>
+                    {f}{t.floorSuffix}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-        {/* Roof Space Warning Banner */}
-        {isRoofTooSmall && (
-          <div style={{ position: "absolute", bottom: "10px", left: "10px", right: "10px", maxWidth: "520px", margin: "0 auto", backgroundColor: "rgba(127,29,29,0.92)", border: "1px solid #f87171", color: "#fecaca", borderRadius: "10px", padding: "8px 12px", fontSize: "12px", display: "flex", alignItems: "center", gap: "8px", backdropFilter: "blur(8px)" }}>
-            <AlertTriangle size={16} color="#f87171" style={{ flexShrink: 0 }} />
-            <span>{t.roofWarning} ({requiredRoofSqFt} / {availableRoofSqFt} ft²)</span>
-          </div>
+            {isRoofTooSmall && (
+              <div style={{ position: "absolute", bottom: "10px", left: "10px", right: "10px", maxWidth: "520px", margin: "0 auto", backgroundColor: "rgba(127,29,29,0.92)", border: "1px solid #f87171", color: "#fecaca", borderRadius: "10px", padding: "8px 12px", fontSize: "12px", display: "flex", alignItems: "center", gap: "8px", backdropFilter: "blur(8px)" }}>
+                <AlertTriangle size={16} color="#f87171" style={{ flexShrink: 0 }} />
+                <span>{t.roofWarning} ({requiredRoofSqFt} / {availableRoofSqFt} ft²)</span>
+              </div>
+            )}
+          </>
         )}
       </section>
 
-      {/* Sliders Control Strip (Includes Roof Width & Roof Length) */}
+      {/* Sliders Control Strip */}
       <div className="no-print" style={{ backgroundColor: "#0b1120", borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "14px 16px" }}>
         <div style={{ maxWidth: "1040px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px 18px" }}>
           <div>
@@ -1116,7 +1144,7 @@ export default function SolarStudioPage() {
         <div className="no-print" style={{ textAlign: "center", padding: "22px 16px", borderRadius: "14px", backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)" }}>
           <TrendingUp size={22} color="#34d399" style={{ marginBottom: "8px" }} />
           <h3 style={{ margin: "0 0 6px", fontSize: "16px" }}>{t.ctaTitle}</h3>
-          <Link href="/guide" prefetch={true} style={{ color: "#38bdf8", fontWeight: 600, fontSize: "14px", textDecoration: "none" }}>{t.ctaLink}</Link>
+          <Link href="/guide" style={{ color: "#38bdf8", fontWeight: 600, fontSize: "14px", textDecoration: "none" }}>{t.ctaLink}</Link>
         </div>
       </main>
 
@@ -1147,8 +1175,9 @@ export default function SolarStudioPage() {
             <div>
               <div style={{ color: "#fff", fontSize: "13px", fontWeight: 700, marginBottom: "10px" }}>{t.footerCompany}</div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "12px" }}>
-                <Link href="/guide" prefetch={true} style={footerLink}>{t.navGuide}</Link>
-                <Link href="/about" prefetch={true} style={footerLink}>{t.navAbout}</Link>
+                <Link href="/guide" style={footerLink}>{t.navGuide}</Link>
+                <Link href="/methodology" style={footerLink}>{t.navMethod}</Link>
+                <Link href="/about" style={footerLink}>{t.navAbout}</Link>
                 <button onClick={() => scrollToSection("sec-subsidy")} style={footerBtnLink}>{t.secSubsidy}</button>
               </div>
             </div>
@@ -1156,8 +1185,8 @@ export default function SolarStudioPage() {
             <div>
               <div style={{ color: "#fff", fontSize: "13px", fontWeight: 700, marginBottom: "10px" }}>{t.footerLegal}</div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "12px" }}>
-                <Link href="/privacy" prefetch={true} style={footerLink}>{t.navPrivacy}</Link>
-                <Link href="/contact" prefetch={true} style={footerLink}>{t.navContact}</Link>
+                <Link href="/privacy" style={footerLink}>{t.navPrivacy}</Link>
+                <Link href="/contact" style={footerLink}>{t.navContact}</Link>
               </div>
             </div>
           </div>
@@ -1181,6 +1210,8 @@ export default function SolarStudioPage() {
   );
 }
 
+const liteCardStyle: React.CSSProperties = { backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "12px", padding: "14px" };
+const liteLabelStyle: React.CSSProperties = { fontSize: "11px", color: "#94a3b8", textTransform: "uppercase", marginBottom: "4px" };
 const sectionPillStyle: React.CSSProperties = { flexShrink: 0, borderRadius: "9999px", border: "1px solid rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.05)", color: "#e2e8f0", padding: "6px 12px", fontSize: "12px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" };
 const drawerLinkStyle: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: "6px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.12)", backgroundColor: "rgba(255,255,255,0.05)", color: "#f8fafc", padding: "10px 12px", fontSize: "13px", fontWeight: 600, textDecoration: "none" };
 const langBtnStyle: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: "4px", borderRadius: "9px", border: "1px solid rgba(56,189,248,0.45)", backgroundColor: "rgba(56,189,248,0.14)", color: "#7dd3fc", padding: "0 10px", height: "36px", fontSize: "12px", fontWeight: 700, cursor: "pointer" };
