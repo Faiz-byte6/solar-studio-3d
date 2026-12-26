@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Interactive 3D rooftop solar simulator for all Indian state & UT capitals. Calculate panel wattage cost, PM Surya Ghar subsidy, EMI, net metering, and 25-year ROI in English & Hindi.",
   openGraph: {
-    title: "3D Solar Rooftop Studio — India Solar Calculator",
+    title: "Solar Panel Calculator India – 3D Rooftop Design, Cost & Subsidy",
     description:
       "Simulate rooftop solar panels in 3D, check city-wise prices across India, calculate PM Surya Ghar subsidy, EMI & WhatsApp quotes.",
     type: "website",
