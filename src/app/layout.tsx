@@ -25,8 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9022138363662378"
-     crossorigin="anonymous"></script>
+        
         <meta name="google-site-verification" content="oa2mEWOiFu2lICzBg0K2PGYrM8y7TU7B_QvZwe6LfYo" />
       </head>
       <body>
