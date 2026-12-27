@@ -16,7 +16,7 @@ export default function ContactPage() {
           <Mail size={22} color="#38bdf8" />
           <div>
             <div style={{ fontSize: "12px", color: "#94a3b8" }}>Email</div>
-            <div style={{ fontSize: "15px", fontWeight: 600, color: "#fff" }}>khalidkaif317@gmail.com</div>
+            <div style={{ fontSize: "15px", fontWeight: 600, color: "#fff" }}>info@solarpanelhubs.com</div>
           </div>
         </div>
       </div>
